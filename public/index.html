@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Publisher — Teradata</title>
+  <link rel="icon" type="image/png" href="/assets/teradata_sym_rgb_pos.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <nav class="topbar">
+    <a class="topbar-logo" href="/">
+      <img src="/assets/teradata_logo_rgb_pos.png" alt="Teradata">
+    </a>
+    <span class="topbar-tag">Site Publisher</span>
+  </nav>
+
+  <div class="page-body">
+    <div class="card">
+
+      <!-- Upload form -->
+      <div class="upload-form" id="uploadForm">
+        <div class="card-header">
+          <h1><span class="accent-dot"></span>Publish a static site</h1>
+          <p>Drop your HTML file or folder and get a shareable public URL in seconds.</p>
+        </div>
+
+        <div class="field">
+          <label for="projectName">Project name</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="projectName"
+              placeholder="my-project-name"
+              autocomplete="off"
+              maxlength="50"
+            >
+            <button class="btn btn-check" id="checkBtn" type="button">Check</button>
+          </div>
+          <div class="name-status" id="nameStatus"></div>
+        </div>
+
+        <div class="field">
+          <label>Files</label>
+          <div class="drop-zone" id="dropZone">
+            <input
+              type="file"
+              id="fileInput"
+              multiple
+              accept=".html,.css,.js,.jpg,.jpeg,.png,.gif,.svg,.webp,.woff,.woff2,.ttf,.json,.ico,.txt,.xml"
+              webkitdirectory
+            >
+            <div class="drop-icon">
+              <img src="/assets/icons/01-cloud-icon.png" alt="">
+            </div>
+            <h3>Drag &amp; drop files or a folder here</h3>
+            <p>Single .html file, or a folder containing index.html</p>
+            <div class="file-list" id="fileList"></div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="error-banner" id="errorBanner"></div>
+
+        <button class="btn btn-primary" id="publishBtn" type="button" disabled>
+          <span class="spinner" id="spinner"></span>
+          <span id="publishLabel">Publish site</span>
+        </button>
+      </div>
+
+      <!-- Success screen -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-badge">
+          <div class="success-badge-icon">✓</div>
+          <div class="success-badge-text">
+            <h2>Published successfully</h2>
+            <p>Your site is live and ready to share.</p>
+          </div>
+        </div>
+
+        <div class="url-block">
+          <div class="url-block-label">Public URL — share this</div>
+          <div class="url-row">
+            <span class="url-text" id="publicUrl"></span>
+            <button class="btn btn-secondary" onclick="copyUrl('publicUrl')">Copy</button>
+          </div>
+        </div>
+
+        <div class="url-block">
+          <div class="url-block-label">Owner URL — save this to update your site</div>
+          <div class="url-row">
+            <span class="url-text" id="ownerUrl"></span>
+            <button class="btn btn-secondary" onclick="copyUrl('ownerUrl')">Copy</button>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <strong>Keep your owner URL safe.</strong> You'll need it to update your site — it won't be shown again.
+        </div>
+
+        <hr class="divider">
+
+        <button class="btn btn-primary" onclick="resetForm()" type="button">
+          Publish another site
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© 2026 Teradata</span>
+    <span class="dot">·</span>
+    <span>Internal Tool</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

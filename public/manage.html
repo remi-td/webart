@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage site — Teradata</title>
+  <link rel="icon" type="image/png" href="/assets/teradata_sym_rgb_pos.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <nav class="topbar">
+    <a class="topbar-logo" href="/">
+      <img src="/assets/teradata_logo_rgb_pos.png" alt="Teradata">
+    </a>
+    <span class="topbar-tag">Site Publisher</span>
+  </nav>
+
+  <div class="page-body">
+    <div class="card">
+
+      <!-- Update form -->
+      <div class="upload-form" id="uploadForm">
+        <div class="card-header">
+          <h1><span class="accent-dot"></span>Update your site</h1>
+          <p>Upload a new version to replace the current one.</p>
+        </div>
+
+        <div class="meta-info" id="metaInfo" style="display:none">
+          Project: <strong id="metaName"></strong><br>
+          Last updated: <strong id="metaUpdated"></strong>
+        </div>
+
+        <div id="invalidToken" style="display:none">
+          <div class="error-banner show">
+            Invalid or expired owner URL. Please check the link and try again.
+          </div>
+        </div>
+
+        <div id="manageContent" style="display:none">
+          <div class="field">
+            <label>Project name</label>
+            <input type="text" id="projectName" readonly style="opacity:0.6; cursor:not-allowed;">
+          </div>
+
+          <div class="field">
+            <label>New files</label>
+            <div class="drop-zone" id="dropZone">
+              <input
+                type="file"
+                id="fileInput"
+                multiple
+                accept=".html,.css,.js,.jpg,.jpeg,.png,.gif,.svg,.webp,.woff,.woff2,.ttf,.json,.ico,.txt,.xml"
+                webkitdirectory
+              >
+              <div class="drop-icon">
+                <img src="/assets/icons/01-cloud-icon.png" alt="">
+              </div>
+              <h3>Drag &amp; drop files or a folder here</h3>
+              <p>All existing site files will be replaced</p>
+              <div class="file-list" id="fileList"></div>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <div class="error-banner" id="errorBanner"></div>
+
+          <button class="btn btn-primary" id="publishBtn" type="button" disabled>
+            <span class="spinner" id="spinner"></span>
+            <span id="publishLabel">Update site</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success screen -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-badge">
+          <div class="success-badge-icon">✓</div>
+          <div class="success-badge-text">
+            <h2>Site updated</h2>
+            <p>Your new version is live.</p>
+          </div>
+        </div>
+
+        <div class="url-block">
+          <div class="url-block-label">Public URL</div>
+          <div class="url-row">
+            <span class="url-text" id="publicUrl"></span>
+            <button class="btn btn-secondary" onclick="copyUrl('publicUrl')">Copy</button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <button class="btn btn-primary" onclick="resetForm()" type="button">
+          Update again
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© 2026 Teradata</span>
+    <span class="dot">·</span>
+    <span>Internal Tool</span>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script>window.MANAGE_MODE = true;</script>
+</body>
+</html>
