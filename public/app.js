@@ -3,15 +3,31 @@
 // ── Shared utilities ──────────────────────────────────────────────────────
 
 function copyUrl(elementId) {
-  const text = document.getElementById(elementId).textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.querySelector(`#${elementId} ~ button, [onclick="copyUrl('${elementId}')"]`);
-    if (btn) {
-      const orig = btn.textContent;
-      btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = orig; }, 1500);
-    }
-  });
+  const text = document.getElementById(elementId).textContent.trim();
+  const btn = document.querySelector(`[onclick="copyUrl('${elementId}')"]`);
+
+  function flash() {
+    if (!btn) return;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  }
+
+  // Modern clipboard API (requires HTTPS or localhost)
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(flash);
+    return;
+  }
+
+  // Fallback for plain HTTP on remote hosts
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); flash(); } catch (_) {}
+  document.body.removeChild(ta);
 }
 
 function resetForm() {

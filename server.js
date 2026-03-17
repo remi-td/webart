@@ -88,9 +88,14 @@ function deleteDirectory(dirPath) {
   fs.rmSync(dirPath, { recursive: true, force: true });
 }
 
-function baseUrl() {
-  const proto = process.env.PROTO || 'http';
-  return `${proto}://${HOST}`;
+function baseUrl(req) {
+  const proto = process.env.PROTO
+    || (req && req.headers['x-forwarded-proto'])
+    || 'http';
+  const host = process.env.HOST
+    || (req && req.headers['host'])
+    || `localhost:${PORT}`;
+  return `${proto}://${host}`;
 }
 
 // ── Multer setup ───────────────────────────────────────────────────────────
@@ -189,7 +194,7 @@ app.post('/api/publish', uploadLimiter, upload.array('files'), (req, res) => {
     projects[projectName] = { tokenHash, createdAt: now, updatedAt: now };
     writeProjects(projects);
 
-    const base = baseUrl();
+    const base = baseUrl(req);
     res.json({
       success: true,
       publicUrl: `${base}/${projectName}/`,
